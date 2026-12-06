@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>仙台冬日小旅行（導遊版）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 設計：手機單欄；米白底、海軍藍主色、暖橘強調；頂部資訊固定，內容為卡片時間軸 */
+:root{
+  --bg:#F2F6FA; --card:#FFFFFF; --ink:#16283F; --muted:#56677D; --line:#D8E2EC;
+  --navy:#16283F; --navy-ink:#FFFFFF; --orange:#2F66A8; --orange-soft:#E2ECF7;
+  --c-move:#4A6FA5; --c-spot:#1F8A9E; --c-eat:#9C4A5A; --c-stay:#6B5FA8; --c-free:#4F8A6E;
+  --water:#D3E3F1; --grid:#E3EBF3;
+  --font:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1826; --card:#182436; --ink:#EAF0F7; --muted:#9FB0C6; --line:#293A52;
+  --navy:#0A121E; --navy-ink:#EAF0F7; --orange:#6FA8E8; --orange-soft:#1F3150;
+  --c-move:#7FA6DE; --c-spot:#4FC0D4; --c-eat:#E391A0; --c-stay:#B1A6E8; --c-free:#7CCBA3;
+  --water:#1B3048; --grid:#1B2A3E; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0F1826; --card:#182436; --ink:#EAF0F7; --muted:#9FB0C6; --line:#293A52;
+  --navy:#0A121E; --navy-ink:#EAF0F7; --orange:#6FA8E8; --orange-soft:#1F3150;
+  --c-move:#7FA6DE; --c-spot:#4FC0D4; --c-eat:#E391A0; --c-stay:#B1A6E8; --c-free:#7CCBA3;
+  --water:#1B3048; --grid:#1B2A3E; color-scheme:dark;}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:var(--navy-ink)}
+.top .wrap{padding:10px 16px 12px}
+.title-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h1{margin:0;font-size:20px;font-weight:900;letter-spacing:.02em}
+.dates{font-size:14px;opacity:.85;white-space:nowrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip{font-size:13px;padding:2px 10px;border-radius:99px;background:rgba(255,255,255,.14);white-space:nowrap}
+.meet{margin-top:10px;background:var(--orange);color:#fff;border-radius:14px;padding:10px 14px;display:flex;gap:12px;align-items:center}
+.meet .lab{font-size:12px;font-weight:700;opacity:.95;letter-spacing:.04em}
+.meet .tm{font-size:26px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.meet .pl{font-size:15px;font-weight:700;line-height:1.35}
+.meet .nt{font-size:13px;opacity:.95;line-height:1.35;margin-top:2px}
+.meet .l{flex:none}
+.quick{padding:0 16px 90px}
+.qgrid{display:grid;gap:10px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.qcard h2{margin:0 0 6px;font-size:14px;color:var(--muted);font-weight:700}
+.qrow{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.qrow+.qrow{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.qtxt{font-size:15px;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+.qtxt small{display:block;color:var(--muted);font-size:12px}
+.btn{min-height:48px;padding:0 16px;border-radius:12px;border:2px solid var(--navy);background:transparent;font-weight:700;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:6px;white-space:nowrap}
+.btn.fill{background:var(--orange);border-color:var(--orange);color:#fff}
+:root[data-theme="dark"] .btn.fill,:root[data-theme="dark"] .dtab[aria-selected="true"],:root[data-theme="dark"] .info .btn.fill{color:#0A121E}
+.btn.sm{min-height:44px;padding:0 12px;font-size:15px;flex:none}
+.btn.call{background:var(--navy);color:var(--navy-ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.fill,:root:not([data-theme="light"]) .dtab[aria-selected="true"],:root:not([data-theme="light"]) .dtab[aria-selected="true"] span{color:#0A121E}}
+.tabs{position:sticky;top:var(--topH,150px);z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .row{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scroll-snap-type:x proximity;scrollbar-width:none}
+.tabs .row::-webkit-scrollbar{display:none}
+.tab{flex:none;scroll-snap-align:start;min-height:48px;padding:0 20px;border-radius:99px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:16px}
+.tab[aria-selected="true"]{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+main{padding:14px 16px 20px}
+.sub{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.sub::-webkit-scrollbar{display:none}
+.dtab{flex:none;min-width:68px;min-height:56px;border-radius:14px;border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:4px 10px}
+.dtab b{font-size:16px}
+.dtab span{font-size:12px;color:var(--muted)}
+.dtab[aria-selected="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.dtab[aria-selected="true"] span{color:#fff}
+.dayhead{margin:10px 0 14px}
+.dayhead h2{margin:0;font-size:22px;font-weight:900}
+.dayhead p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.dayact{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.tl{list-style:none;margin:0;padding:0}
+.it{display:grid;grid-template-columns:14px 1fr;gap:10px}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;left:6px;top:0;bottom:-10px;width:2px;background:var(--line)}
+.it:last-child .rail::before{bottom:auto;height:20px}
+.dot{position:absolute;left:0;top:18px;width:14px;height:14px;border-radius:50%;background:var(--dc);border:3px solid var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--dc);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.card.must{box-shadow:0 0 0 2px var(--orange-soft)}
+.ch{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.time{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;font-weight:700;color:#fff;background:var(--dc);padding:1px 9px;border-radius:99px}
+.must-b{font-size:12px;font-weight:900;color:var(--orange);border:1.5px solid var(--orange);padding:0 8px;border-radius:99px}
+.mode{font-size:12px;color:var(--muted);margin-left:auto}
+.name{margin:6px 0 2px;font-size:19px;font-weight:700;line-height:1.35}
+.desc{margin:0;color:var(--muted);font-size:15px}
+.note{margin:8px 0 0;font-size:14px;background:var(--orange-soft);border-radius:10px;padding:6px 10px}
+.navrow{display:flex;justify-content:flex-end;margin-top:4px}
+.navl{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:15px;font-weight:700;color:var(--orange);text-decoration:underline;text-underline-offset:3px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+details{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:700;font-size:15px;cursor:pointer;list-style:none;gap:6px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";margin-left:auto;color:var(--muted)}
+details[open] summary::after{content:"－"}
+details p{margin:0 0 8px;font-size:15px}
+details.rain summary{color:var(--c-move)}
+.sec{font-size:13px;color:var(--muted);margin:2px 0 8px}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;margin-bottom:12px}
+svg.map{display:block;width:100%;height:auto;touch-action:manipulation}
+svg text{font-family:var(--font)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:6px 6px 2px}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:4px}
+.info{background:var(--navy);color:var(--navy-ink);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.info .n{font-weight:900;font-size:18px;line-height:1.35}
+.info .s{font-size:14px;opacity:.9;margin-top:2px}
+.info .acts{margin-top:8px}
+.info .btn{border-color:#fff;color:#fff}
+.info .btn.fill{background:var(--orange);border-color:var(--orange)}
+.slist{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.sbtn{width:100%;min-height:52px;text-align:left;display:flex;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:6px 10px}
+.sbtn[aria-pressed="true"]{border-color:var(--orange);background:var(--orange-soft)}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--dc);color:#fff;font-weight:900;font-size:15px;display:grid;place-items:center}
+.sbtn .t{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;display:block;line-height:1.2}
+.sbtn .nm{font-size:16px;font-weight:700;line-height:1.3}
+.ovlist{display:grid;gap:10px}
+.ov{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--dc);border-radius:14px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.ov b{font-size:17px}
+.ov span{display:block;font-size:14px;color:var(--muted)}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;position:sticky;top:calc(var(--topH,150px) + 70px);z-index:5}
+.bar{height:14px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar>div{height:100%;width:0;background:var(--orange);transition:width .25s}
+.prog .row{display:flex;justify-content:space-between;font-weight:700}
+.cl h3{margin:18px 0 8px;font-size:18px}
+.cl ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cl label{display:flex;gap:12px;align-items:center;min-height:56px;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer}
+.cl input{width:26px;height:26px;flex:none;accent-color:var(--orange)}
+.cl label small{display:block;color:var(--muted);font-size:13px;line-height:1.3}
+.cl input:checked+span{text-decoration:line-through;color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.box h3{margin:0 0 8px;font-size:18px}
+.box ul{margin:0;padding-left:20px}
+.box li{margin:4px 0}
+.todo{border:2px dashed var(--orange);background:var(--orange-soft);border-radius:12px;padding:10px 12px;font-size:15px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl td{padding:8px 4px;border-top:1px solid var(--line);vertical-align:top}
+.tbl td:last-child{text-align:right;font-weight:700;white-space:nowrap;padding-left:8px}
+.emg{display:grid;gap:8px}
+.emg .r{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:8px}
+.emg .r:first-child{border:0;padding:0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:var(--navy-ink);padding:12px 20px;border-radius:99px;font-weight:700;z-index:50;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+
+.lmap{height:62vh;min-height:340px;border-radius:16px;border:1px solid var(--line);margin-bottom:12px;z-index:0}
+.seg{display:flex;gap:8px;margin-bottom:12px}
+.seg button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-weight:700}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink);border-color:var(--navy)}
+.gframe{width:100%;height:70vh;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;background:var(--card)}
+.mk{width:30px;height:30px;border-radius:50%;border:3px solid #fff;color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.mk.sel{outline:4px solid var(--orange)}
+.leaflet-popup-content a{font-weight:700}
+.foot{font-size:13px;color:var(--muted);text-align:center;margin-top:20px}
+</style>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <div class="title-row"><h1>仙台冬日小旅行</h1><div class="dates">2026/12/9–12/15 · 7天6夜</div></div>
+    <div class="chips">
+      <span class="chip">氣溫約 0–8°C</span>
+      <span class="chip">山區可能降雪</span>
+      <span class="chip">約 16:15 天黑</span>
+      <span class="chip">出發前請查預報</span>
+    </div>
+  </div>
+</header>
+
+
+<div class="tabs" id="tabs">
+  <div class="wrap"><div class="row" role="tablist" aria-label="主功能">
+    <button class="tab" role="tab" id="tab-days" data-tab="days" aria-selected="true">每日行程</button>
+    <button class="tab" role="tab" id="tab-map" data-tab="map" aria-selected="false">地圖</button>
+    <button class="tab" role="tab" id="tab-list" data-tab="list" aria-selected="false">行前清單</button>
+    <button class="tab" role="tab" id="tab-fee" data-tab="fee" aria-selected="false">記帳與提醒</button>
+  </div></div>
+</div>
+
+<main class="wrap">
+  <section id="p-days" role="tabpanel" aria-labelledby="tab-days"></section>
+  <section id="p-map" role="tabpanel" aria-labelledby="tab-map" hidden></section>
+  <section id="p-list" role="tabpanel" aria-labelledby="tab-list" hidden></section>
+  <section id="p-fee" role="tabpanel" aria-labelledby="tab-fee" hidden></section>
+  <p class="foot">班次、營業時間與費用請以官網或 Google 地圖為準。地圖為示意圖，非精確比例。</p>
+</main>
+<div class="wrap quick" id="hotel">
+  <div class="qgrid">
+    <section class="qcard" aria-label="飯店資訊">
+      <h2>住宿 · 三井花園飯店仙台（12/9–12/15）</h2>
+      <div class="qrow">
+        <div class="qtxt">宮城縣仙台市青葉區本町2-4-6<small>中文地址</small></div>
+        <button class="btn sm" data-copy="宮城縣仙台市青葉區本町2-4-6（郵遞區號 980-0014）">複製</button>
+      </div>
+      <div class="qrow">
+        <div class="qtxt">〒980-0014 宮城県仙台市青葉区本町2-4-6<small>日文地址（給司機看）</small></div>
+        <button class="btn sm" data-copy="〒980-0014 宮城県仙台市青葉区本町2-4-6 三井ガーデンホテル仙台">複製</button>
+      </div>
+      <div class="qrow">
+        <div class="qtxt">Honcho 2-4-6, Aoba-ku, Sendai, Miyagi 980-0014, Japan<small>English</small></div>
+        <button class="btn sm" data-copy="Mitsui Garden Hotel Sendai, Honcho 2-4-6, Aoba-ku, 980-0014 Sendai, Miyagi, Japan">複製</button>
+      </div>
+      <div class="qrow">
+        <div class="qtxt">+81-22-214-1131<small>入住 15:00 後 · 退房 11:00 前 · 地鐵廣瀨通站出口約 1 分</small></div>
+        <a class="btn sm call" href="tel:+81222141131">撥打</a>
+      </div>
+      <div class="acts"><a class="btn fill" style="flex:1" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=%E4%B8%89%E4%BA%95%E3%82%AC%E3%83%BC%E3%83%87%E3%83%B3%E3%83%9B%E3%83%86%E3%83%AB%E4%BB%99%E5%8F%B0">導航回飯店</a></div>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ---------- 資料 ---------- */
+const CAT={move:{n:'集合／交通',v:'--c-move'},spot:{n:'景點',v:'--c-spot'},eat:{n:'用餐',v:'--c-eat'},stay:{n:'住宿',v:'--c-stay'},free:{n:'自由活動',v:'--c-free'}};
+const MODE={walk:'步行',rail:'電車／地鐵',car:'包車／計程車',bus:'巴士',air:'飛機',boat:'遊船'};
+const DCOL=['#16283F','#2F66A8','#1F8A9E','#6B5FA8','#9C4A5A','#4F8A6E','#7C8DA6'];
+const MYMAP='https://www.google.com/maps/d/viewer?mid=1WDEjCBvgqpx5uqAGuAi5XOzeIuj-zHQ';
+const SENDAI=[38.2601,140.8821];
+const HOTEL=[38.2630,140.8750];
+const DAYS=[
+{id:1,date:'12/9',wd:'三',title:'抵達仙台',sub:'裝備、賞燈、牛舌',
+ meet:{t:'14:25',p:'仙台機場 入境大廳',n:'入境領行李後集合，15:40 搭機場線；集合點待領隊確認'},
+ stops:[
+ {t:'14:25',c:'move',n:'長榮 BR118 降落仙台機場',s:'仙台機場',mode:'air',d:'入境、領行李。',q:'仙台空港',ll:[38.1397,140.9169]},
+ {t:'15:40',c:'move',n:'搭機場線到仙台站',s:'仙台站',mode:'rail',d:'快速約 17 分、普通約 25 分，預計 15:40–16:00 抵達；可刷 IC 卡。',q:'仙台駅',ll:SENDAI},
+ {t:'16:30',c:'stay',n:'飯店 Check-in',s:'三井花園飯店',mode:'walk',d:'先放行李再出門。',note:'行李多可搭地鐵南北線到廣瀨通站，出口約 1 分。',q:'三井ガーデンホテル仙台',ll:HOTEL,r:'室內行程，不受天氣影響。'},
+ {t:'17:00',c:'free',n:'保暖裝備採購',s:'S-PAL 採購',must:1,mode:'rail',d:'18:00 前買齊冰爪、發熱衣、防風外套與雪靴。',h:'仙台站周邊的 S-PAL、PARCO 或戶外用品店都可以；mont-bell 的位置請用地圖確認。',note:'17:40 前要出發，才趕得上 18:00 亮燈。',q:'S-PAL仙台',ll:[38.2603,140.8815],r:'商場內採購，不受天氣影響。'},
+ {t:'18:00',c:'spot',n:'定禪寺通 SENDAI 光之盛典',s:'光之盛典',must:1,mode:'rail',d:'18:00 準時亮燈，週三亮到 21:00，約 48 萬顆燈泡。',h:'仙台冬天最有名的點燈，市民主導，1986 年開始，2026 年是第 41 屆。金色燈海沿著欅木行道樹，從勾當台公園站附近開始慢慢走。',note:'搭地鐵南北線到勾當台公園站，出口步行約 1 分。12/4–12/27 每天點燈，出發前請上官網確認。',q:'定禅寺通 SENDAI光のページェント',ll:[38.2685,140.8700],r:'雨天仍會點燈。撐傘注意別擋到後方遊客；風雪大可縮短行程，改先去牛舌通用餐再回頭。'},
+ {t:'18:30',c:'spot',n:'星光眨眼',s:'星光眨眼',must:1,mode:'walk',d:'整條街的燈同時熄滅約 1 分鐘再一起亮起。場次 18:30、19:00、20:00。',h:'熄燈到重新亮起的瞬間最值得錄影；人潮最多，18:25 前先找好位置、準備好手機。',note:'20:00 場次時間調整中，以現場公告為準。',q:'定禅寺通 SENDAI光のページェント',ll:[38.2682,140.8708],r:'同光之盛典。雨天傘面收低，避免擋住後方視線。'},
+ {t:'19:30',c:'eat',n:'仙台車站牛舌通',s:'牛舌通',must:1,mode:'rail',d:'看完燈再去吃，避開 18:00–19:30 排隊尖峰。',h:'厚切炭烤牛舌，可選利久、善治郎或伊達の牛たん本舗；定食通常附麥飯和牛尾湯。',note:'最後點餐時間要先確認。',q:'仙台駅 牛たん通り',ll:[38.2599,140.8826],r:'位於站內，室內用餐。'},
+ {t:'晚上',c:'free',n:'錦町公園聖誕市集',s:'聖誕市集',mode:'walk',d:'12/9 免費入場，營業到 22:00。',h:'德國風木屋、熱紅酒、熱可可。12/11–12/13 要收 1,600 日圓協力金。',note:'市集期間 12/4–12/25；公園位置請用地圖確認。',q:'錦町公園 仙台',ll:[38.2665,140.8765],r:'攤位多有屋頂；太冷就提早回飯店。'}
+ ]},
+{id:2,date:'12/10',wd:'四',title:'日本三景松島',sub:'極致海鮮饗宴',
+ meet:{t:'上午',p:'仙台站 JR 仙石線月台',n:'集合時間待領隊確認；先查好仙石線時刻'},
+ stops:[
+ {t:'上午',c:'move',n:'搭 JR 仙石線去松島海岸站',s:'松島海岸站',mode:'rail',d:'約 40 分鐘。仙石線班次不密，先查好去回時刻，早去早回。',q:'松島海岸駅',ll:[38.3688,141.0628]},
+ {t:'上午',c:'spot',n:'瑞巖寺',s:'瑞巖寺',must:1,mode:'walk',d:'國寶，參觀莊嚴的本堂。',h:'相傳 828 年創建，伊達政宗 1609 年大規模重建。長長的杉木參道冬天很有氣氛；本堂有彩繪拉門與雕刻。',q:'瑞巌寺',ll:[38.3716,141.0647],r:'本堂內部可室內參觀；參道濕滑，穿防滑鞋。'},
+ {t:'上午',c:'spot',n:'五大堂',s:'五大堂',mode:'walk',d:'海上小島與朱紅小橋，欣賞松島灣海景。',h:'透橋橋面有縫隙，小心腳下；屋簷下刻著十二支，可以找自己的生肖。',q:'五大堂 松島',ll:[38.3690,141.0662],r:'風雨大時橋面危險，可略過；建議備案：圓通院、觀瀾亭（開放時間需確認）。'},
+ {t:'下午',c:'spot',n:'松島灣觀光遊覽船',s:'遊覽船',must:1,mode:'boat',d:'坐船繞島看海景。',h:'灣內約有 260 座島嶼，奇岩與松樹點綴；船邊常有海鷗跟著。',note:'依天候可能停航，現場確認當天營運。',q:'松島島巡り観光船',ll:[38.3677,141.0645],r:'停航時改在松島海岸一帶散步、咖啡廳休息，或提早去魚市場用餐。'},
+ {t:'下午',c:'eat',n:'松島魚市場',s:'魚市場',must:1,mode:'walk',d:'12 月最肥美的碳烤現烤牡蠣。',h:'現烤牡蠣最受歡迎；海邊小店可能只收現金，多帶日幣。',q:'松島さかな市場',ll:[38.3680,141.0637],r:'店內有室內座位，雨天照常。'},
+ {t:'晚餐',c:'eat',n:'國分町居酒屋',s:'國分町',mode:'rail',d:'返回仙台市區，品嚐冬季限定的水芹鍋（せり鍋）。',h:'水芹連根一起煮，是宮城的冬天名物；搭配宮城的日本酒。',note:'回仙台前先確認末班車時間。',q:'国分町 仙台',ll:[38.2638,140.8728],r:'室內用餐。'}
+ ]},
+{id:3,date:'12/11',wd:'五',title:'藏王與銀山溫泉',sub:'雪國絕景包車一日遊',
+ meet:{t:'08:30',p:'仙台站周邊（包車集合）',n:'集合地點與司機電話前一天向領隊確認'},
+ stops:[
+ {t:'08:30',c:'move',n:'專車從仙台出發',s:'仙台出發',mode:'car',d:'全天包車專車接送。',note:'前一天確認集合地點、司機聯絡方式與預計回程時間。',q:'仙台駅',ll:SENDAI},
+ {t:'上午',c:'spot',n:'藏王索道（纜車）',s:'藏王纜車',must:1,mode:'car',d:'搭纜車登頂，俯瞰雪景與初期的樹冰（雪怪）。',h:'樹冰一般 1–2 月最完整，12 月比較少；山上很冷，防風外套、手套和帽子要帶。',note:'強風時纜車會停駛，請司機提供備案。',q:'蔵王ロープウェイ 山麓駅',ll:[38.1478,140.4406],r:'纜車停駛時：改在藏王溫泉街逛街、泡共同浴場（建議備案，營業時間需確認）。'},
+ {t:'午餐',c:'eat',n:'藏王溫泉街',s:'藏王溫泉街',mode:'car',d:'簡單享用熱食或在地麵食。',h:'強酸性硫磺泉，皮膚敏感要注意；街上有溫泉旅館和餐廳。',q:'蔵王温泉',ll:[38.1445,140.4380],r:'餐廳室內用餐。'},
+ {t:'下午',c:'move',n:'乘車北上尾花澤市',s:'北上途中',mode:'car',d:'前往銀山溫泉，山路與雪況會影響時間。',note:'請司機估算抵達時間。'},
+ {t:'16:00',c:'spot',n:'銀山溫泉',s:'銀山溫泉',must:1,mode:'walk',d:'漫步大正浪漫木造溫泉街，下午 4 點左右黃色煤氣燈亮起，與飄雪交織。',h:'因附近銀礦而得名。溫泉街內車輛受限，司機通常停在外圍，要步行進去，預留時間。',note:'冬天日落早，4 點前抵達才看得到點燈。路面結冰，穿防滑鞋、加裝冰爪。',q:'銀山温泉',ll:[38.5703,140.5333],r:'雪雨天路面更滑，行走放慢；太冷可進咖啡廳或旅館日歸湯休息（需確認是否開放）。'},
+ {t:'晚餐',c:'eat',n:'專車返回仙台車站周邊',s:'仙台站周邊',mode:'car',d:'享用燒肉或日式定食。',q:'仙台駅',ll:SENDAI,r:'室內用餐。'}
+ ]},
+{id:4,date:'12/12',wd:'六',title:'山寺雪景健行',sub:'冬日水墨畫與山形市區',
+ meet:{t:'上午',p:'仙台站 JR 仙山線月台',n:'集合時間待領隊確認；仙山線班次少，先查時刻'},
+ stops:[
+ {t:'上午',c:'move',n:'搭 JR 仙山線去山寺',s:'山寺站',mode:'rail',d:'約 1 小時。班次較少，先查好往返時刻。',q:'山寺駅',ll:[38.3110,140.4330]},
+ {t:'上午',c:'spot',n:'立石寺（山寺）',s:'立石寺',must:1,mode:'walk',d:'挑戰冰雪覆蓋的 1,015 階石階，登頂眺望如潑墨山水畫的雪景山谷。',h:'相傳 860 年創建，1689 年松尾芭蕉來訪。山頂五大堂視野最好，納經堂是山上最古老的建築之一。',note:'石階結冰濕滑，務必加裝鞋底冰爪，再備一支登山杖更穩。',q:'立石寺',ll:[38.3128,140.4337],r:'石階結冰或風雪太大時，只走到山門、根本中堂一帶，不勉強登頂，改把時間留給山形市區。'},
+ {t:'午餐',c:'eat',n:'蒟蒻串與蕎麥麵',s:'山寺午餐',mode:'walk',d:'下山後在參道附近品嚐。',h:'玉こんにゃく是醬油煮的蒟蒻球，插成串吃；熱蕎麥麵適合冬天暖身。',q:'山寺 玉こんにゃく',ll:[38.3121,140.4348],r:'蕎麥麵店室內用餐。'},
+ {t:'下午',c:'move',n:'搭仙山線去山形站',s:'山形站',mode:'rail',d:'從山寺往山形市區，約 20 分鐘。',q:'山形駅',ll:[38.2486,140.3276]},
+ {t:'下午',c:'spot',n:'霞城公園（山形城跡）',s:'霞城公園',must:1,mode:'walk',d:'市區中心的城跡公園，冬天雪景安靜好拍。',h:'最上義光在 1600 年前後擴建山形城；有復原的東大手門與騎馬的最上義光像。',note:'開放時間與冬季休館日請先確認。',q:'霞城公園 山形',ll:[38.2556,140.3306],r:'風雪大改看山形縣立博物館（位於霞城公園內，開館時間需確認）。'},
+ {t:'下午',c:'spot',n:'山形縣舊縣廳文翔館',s:'文翔館',mode:'walk',d:'大正時代的歐式建築，可以進去參觀。',h:'1916 年完工，國家重要文化財；中央塔樓、磚造外牆與議場裝飾。',q:'山形県郷土館 文翔館',ll:[38.2565,140.3392],r:'室內參觀，雨天首選。'},
+ {t:'傍晚',c:'free',n:'七日町商店街',s:'七日町',mode:'walk',d:'老商店街，找間咖啡店歇腳，買些在地點心。',h:'保留大正到昭和年代的建築，不少改成咖啡店和雜貨店。',q:'七日町 山形',ll:[38.2510,140.3385],r:'老建築咖啡店可避雨。'},
+ {t:'晚餐',c:'eat',n:'米沢牛 登起波 山形店',s:'登起波',must:1,mode:'walk',d:'在山形市區吃米沢牛。',h:'常被列為日本三大和牛之一，油花細緻、口感柔嫩。',note:'建議先訂位；回仙台的末班車要先查好，晚餐別拖太晚。地圖位置為概略。',q:'米沢牛 登起波 山形店',ll:[38.2492,140.3300],r:'室內用餐。'},
+ {t:'晚上',c:'move',n:'搭仙山線返回仙台',s:'返回仙台',mode:'rail',d:'回到仙台站再回飯店。',q:'仙台駅',ll:SENDAI}
+ ]},
+{id:5,date:'12/13',wd:'日',title:'天滿宮與仙台城跡',sub:'伊達政宗騎馬像與仙台站前逛街',
+ meet:{t:'09:30',p:'飯店大廳',n:'步行 1 分到廣瀨通站；全程刷 Suica 即可'},
+ stops:[
+ {t:'09:30',c:'spot',n:'榴岡天滿宮',s:'榴岡天滿宮',must:1,mode:'rail',d:'約 09:30–11:15。供奉學問之神菅原道真，在榴岡公園旁。',h:'祈求學業和平安；境內安靜，適合慢慢走。',note:'去程：廣瀨通站搭地鐵南北線到仙台站，轉 JR 仙石線到榴ケ岡站，約 15–20 分。回程搭仙石線到終點あおば通站，約 4 分。',q:'榴岡天満宮',ll:[38.2590,140.9005],r:'雨雪天縮短參拜時間，社務所與拜殿可躲雨。'},
+ {t:'12:00',c:'eat',n:'燒肉 Kotora（Clisroad 店）',s:'燒肉 Kotora',must:1,mode:'rail',d:'已訂位 5 人，12:00 用餐，享用精緻的仙台牛燒肉。',note:'あおば通站出站步行約 3 分鐘到 Clis Road。',q:'焼肉 Kotora クリスロード',ll:[38.2618,140.8790],r:'室內用餐。'},
+ {t:'13:45',c:'spot',n:'仙台城跡（青葉城跡）',s:'仙台城跡',must:1,mode:'car',d:'約 13:45–16:30。餐後從廣瀨通搭計程車上山，約 15 分鐘。',h:'1601 年開始築城，現在主要看石垣與復原城門；伊達政宗騎馬像與展望台俯瞰市景。',note:'5 人分攤計程車，單趟約 1,500–2,000 日圓（預估）。冬季 16:15 就天黑，先上城跡再逛街。',q:'仙台城跡',ll:[38.2515,140.8565],r:'視野差或風雪大時，建議備案：仙台市博物館（位於城跡一帶，開館時間需確認），或直接下山逛站前商場。'},
+ {t:'傍晚',c:'free',n:'仙台站前逛街',s:'站前逛街',mode:'car',d:'逛 S-PAL、PARCO、Yodobashi、E BeanS，採買藥妝與伴手禮。',note:'各商場營業時間以公告為準。',q:'仙台駅',ll:SENDAI,r:'商場內活動，不受天氣影響。'},
+ {t:'晚餐',c:'eat',n:'市區自由用餐',s:'自由用餐',mode:'walk',d:'晚上在市區自由用餐。',r:'站前商場有大量室內餐廳。'}
+ ]},
+{id:6,date:'12/14',wd:'一',title:'岩手一之關冬季秘境',sub:'猊鼻溪暖桌遊船與百年酒藏麻糬饗宴',
+ meet:{t:'08:05',p:'廣瀨通一番町站牌（電力大樓對面）',n:'飯店步行約 3 分鐘；巴士單程 1,700 日圓，可刷 IC 卡'},
+ stops:[
+ {t:'08:05',c:'move',n:'搭高速巴士前往一之關',s:'巴士站牌',mode:'bus',d:'東日本急行巴士，09:30 抵達一之關站。',note:'想多睡 1 小時，也可改搭 09:00 新幹線，約 32 分直達。',q:'広瀬通一番町 バス停 仙台',ll:[38.2634,140.8758]},
+ {t:'10:15',c:'move',n:'一之關站前與包車司機會合',s:'一之關站',mode:'car',d:'包車 3 小時（10:15–13:15），5 人以上大型休旅計程車，前往猊鼻溪約 20 分鐘。',note:'司機會在碼頭等候約 90 分鐘。先確認集合地點與司機聯絡方式。',q:'一ノ関駅',ll:[38.9344,141.1278]},
+ {t:'11:00',c:'spot',n:'猊鼻溪冬季暖桌船',s:'猊鼻溪',must:1,mode:'boat',d:'雙腳伸進暖桌，聽船夫唱民謠，欣賞兩岸覆雪的懸崖峽谷，往返約 90 分鐘。',h:'猊鼻溪是國家名勝與天然紀念物；船夫會唱「猊鼻追分」民謠。',note:'冬季遊船受天候與水位影響，出發前再確認是否營運。一之關比仙台冷，帽子、手套、暖暖包要帶。',q:'猊鼻渓',ll:[38.9880,141.2150],r:'停航時：請司機改帶你到嚴美溪（空飛ぶだんご）一帶或提早去酒藏（建議備案，需與司機確認）。'},
+ {t:'12:30',c:'move',n:'搭包車返回一之關市區',s:'返回市區',mode:'car',d:'在碼頭停車場上車，請司機載到「世嬉之一酒造」門口，約 13:00 結束包車。'},
+ {t:'13:15',c:'eat',n:'世嬉之一酒造',s:'世嬉之一酒造',must:1,mode:'walk',d:'百年紅磚酒藏餐廳吃「一之關麻糬御膳」，再參觀酒藏博物館並試飲限定清酒與精釀啤酒。',h:'創業於大正時代，紅磚酒藏改建成觀光設施；一關地區有獨特的麻糬文化。',note:'餐廳最後點餐 15:00，建議提前訂位。',q:'世嬉の一酒造',ll:[38.9360,141.1215],r:'餐廳、博物館皆室內，雨雪天照常。'},
+ {t:'16:00',c:'move',n:'搭車返回仙台市區',s:'返回仙台',mode:'bus',d:'酒造步行約 10 分到一之關站西口，16:00 高速巴士，17:24 在「電力大樓前」下車，走回飯店約 3 分鐘。',note:'想提早回仙台，可買新幹線自由席（3,660 日圓），約 32 分。',q:'三井ガーデンホテル仙台',ll:HOTEL},
+ {t:'晚餐',c:'eat',n:'仙台市區自由用餐',s:'自由用餐',mode:'walk',d:'回到市區用餐，或逛 Yodobashi、E BeanS、PARCO 採買補貨。',r:'站前商場有大量室內餐廳。'}
+ ]},
+{id:7,date:'12/15',wd:'二',title:'悠閒燒肉與伴手禮返台',sub:'睡飽退房、叙々苑午間饗宴與機場最後採買',
+ meet:{t:'10:30',p:'飯店大廳（帶全部行李退房）',n:'搭計程車到仙台 PARCO 本館門口'},
+ stops:[
+ {t:'10:30',c:'stay',n:'飯店退房並前往仙台 PARCO',s:'退房',mode:'car',d:'帶著所有行李退房，搭計程車到「仙台 PARCO 本館」門口，車程約 5 分鐘。',q:'三井ガーデンホテル仙台',ll:HOTEL},
+ {t:'11:00',c:'eat',n:'叙々苑 仙台パルコ店',s:'叙々苑',must:1,mode:'walk',d:'拉行李搭電梯上 PARCO 9 樓，大行李箱交給餐廳門口櫃檯寄放，11:00 開店第一批入座。',h:'1976 年創業於東京六本木，以自家醬汁和鹽味牛舌聞名。',q:'叙々苑 仙台パルコ店',ll:[38.2606,140.8800],r:'室內，不受天氣影響。'},
+ {t:'12:30',c:'move',n:'領回行李並進車站',s:'仙台站',mode:'walk',d:'結帳後向餐廳櫃檯領回行李，下樓步行約 2 分鐘進入 JR 仙台站。',q:'仙台駅',ll:SENDAI},
+ {t:'13:02',c:'move',n:'搭機場線去仙台機場',s:'機場線',mode:'rail',d:'13:02（或 13:30）發車，快速約 17 分、普通約 25 分，13:30–13:55 之間抵達機場。',note:'兩班擇一，報到時間要抓好。'},
+ {t:'14:00',c:'free',n:'機場報到與伴手禮採買',s:'仙台機場',must:1,mode:'walk',d:'先在航廈 2 樓商場（安檢前）買齊萩の月、喜久福、伊達繪卷與牛舌伴手禮並整理進箱，再到長榮櫃檯托運與安檢。',h:'喜久福要冷藏、保存期限短，最後一天再買；牛舌乾貨與笹かま（魚板）也很受歡迎。',note:'液體類伴手禮依規定放託運行李。',q:'仙台空港',ll:[38.1397,140.9169],r:'室內，不受天氣影響。'},
+ {t:'16:05',c:'move',n:'長榮 BR117 起飛返台',s:'起飛',mode:'air',d:'16:05 仙台 → 18:55 桃園，結束 7 天 6 夜的東北冬之旅。',q:'仙台空港',ll:[38.1405,140.9190]}
+ ]}
+];
+/* 總覽圖：每日主要目的地 */
+const OV={
+ spots:[{n:'仙台',ll:SENDAI,hub:1},{n:'仙台機場',ll:[38.1397,140.9169],d:[1,7]},{n:'松島',ll:[38.3688,141.0628],d:[2]},
+  {n:'藏王',ll:[38.1445,140.4380],d:[3]},{n:'銀山溫泉',ll:[38.5703,140.5333],d:[3]},{n:'山寺',ll:[38.3128,140.4337],d:[4]},{n:'山形',ll:[38.2486,140.3276],d:[4]},
+  {n:'一之關',ll:[38.9344,141.1278],d:[6]},{n:'猊鼻溪',ll:[38.9880,141.2150],d:[6]}],
+ lines:[[2,[SENDAI,[38.3688,141.0628]],'rail'],[3,[SENDAI,[38.1445,140.4380],[38.5703,140.5333],SENDAI],'car'],[4,[SENDAI,[38.3128,140.4337],[38.2486,140.3276]],'rail'],[6,[SENDAI,[38.9344,141.1278],[38.9880,141.2150]],'bus'],[1,[[38.1397,140.9169],SENDAI],'rail']],
+ coast:[[140.90,37.9],[140.96,38.05],[140.98,38.14],[141.00,38.25],[141.07,38.33],[141.14,38.40],[141.30,38.43],[141.50,38.55],[141.58,38.75],[141.62,38.95],[141.70,39.05],[141.72,39.2]],
+ info:[
+  [1,'抵達與賞燈','仙台機場 → 仙台站，機場線約 17–25 分'],
+  [2,'松島','仙台站 → 松島海岸，JR 仙石線約 40 分'],
+  [3,'藏王＋銀山溫泉','全日包車，仙台 → 藏王 → 尾花澤 → 仙台'],
+  [4,'山寺＋山形市','JR 仙山線，到山寺約 1 小時，再到山形約 20 分'],
+  [5,'仙台市區','榴岡天滿宮、Clis Road、仙台城跡，皆在市區'],
+  [6,'一之關＋猊鼻溪','高速巴士約 85 分，再包車 3 小時'],
+  [7,'返台','仙台站 → 仙台機場，約 17–25 分']
+ ]};
+const CHECK=[
+ {g:'證件金錢',i:[['護照','效期入境日起至少 6 個月以上'],['Visit Japan Web','入境審查和海關資料先線上填好'],['機票與飯店確認','BR118、BR117 與三井花園飯店，截圖存手機'],['日幣現金','山寺、溫泉街、海邊小店常只收現金'],['交通 IC 卡','設定好 Suica 等 IC 卡'],['旅遊保險','']]},
+ {g:'衣物穿搭',i:[['防滑雪鞋與鞋底冰爪','山寺 1,015 階石階必備；不足的 12/9 到仙台再補買'],['發熱衣與保暖內搭',''],['防風防水外套','山區與銀山溫泉風雪大'],['手套、帽子、圍巾',''],['暖暖包','一之關、藏王特別冷'],['登山杖（選配）','山寺石階用']]},
+ {g:'個人藥品',i:[['個人慢性病藥與處方','隨身攜帶，附英文藥名'],['感冒、止痛、腸胃藥',''],['護手霜、護唇膏、保濕乳液','冬天乾冷'],['口罩','']]},
+ {g:'電子用品',i:[['eSIM 或 SIM 卡','出發前測試可用'],['行動電源','需隨身攜帶登機，不可託運'],['轉接頭','日本插座和台灣相同規格'],['充電線與充電器',''],['手機防寒備案','低溫耗電快，貼身保暖']]}
+];
+
+/* ---------- 工具 ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mapUrl=q=>'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(q);
+function dirUrl(day){
+  const qs=[];day.stops.forEach(s=>{if(s.q&&qs[qs.length-1]!==s.q)qs.push(s.q)});
+  if(qs.length<2)return mapUrl(qs[0]||'仙台駅');
+  let mid=qs.slice(1,-1);if(mid.length>8){mid=mid.filter((_,i)=>i%Math.ceil(mid.length/8)===0).slice(0,8)}
+  return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(qs[0])+'&destination='+encodeURIComponent(qs[qs.length-1])+(mid.length?'&waypoints='+encodeURIComponent(mid.join('|')):'')+'&travelmode=transit';
+}
+let toastT;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),1800)}
+function copyText(txt){
+  const done=()=>toast('已複製');
+  const fb=()=>{try{const a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done()}catch(e){toast('無法複製，請長按文字選取')}};
+  try{navigator.clipboard.writeText(txt).then(done,fb)}catch(e){fb()}
+}
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- 今日／選擇的日期 ---------- */
+function todayIdx(){const n=new Date();const y=n.getFullYear(),m=n.getMonth()+1,d=n.getDate();if(y===2026&&m===12&&d>=9&&d<=15)return d-9;return -1}
+let curDay=Math.max(todayIdx(),0), mapDay=0, mapSel=-1;
+function renderMeet(){
+  const d=DAYS[curDay],ti=todayIdx();
+  let lab='Day '+d.id+' 集合';
+  if(ti===curDay)lab='今日 Day '+d.id+' 集合';
+  else if(ti<0){const diff=Math.ceil((new Date(2026,11,9)-new Date(new Date().getFullYear(),new Date().getMonth(),new Date().getDate()))/864e5);if(diff>0&&curDay===0)lab='距出發 '+diff+' 天 · Day 1 集合'}
+  const mt=$('#meet');if(!mt)return;mt.innerHTML='<div class="l"><div class="lab">'+esc(lab)+'</div><div class="tm">'+esc(d.meet.t)+'</div></div><div><div class="pl">'+esc(d.meet.p)+'</div></div>';
+}
+
+/* ---------- 每日行程 ---------- */
+function stopCard(s){
+  const col='var('+CAT[s.c].v+')';
+  const nav=s.q?'<div class="navrow"><a class="navl" target="_blank" rel="noopener" href="'+mapUrl(s.q)+'" aria-label="用 Google Maps 導航到'+esc(s.n)+'">Google Maps 導航 ›</a></div>':'';
+  const rain=s.r||'此站為交通或移動，雨雪天照常；注意地面濕滑、預留時間。';
+  return '<li class="it" style="--dc:'+col+'"><div class="rail"><span class="dot"></span></div><article class="card'+(s.must?' must':'')+'">'
+   +'<div class="ch"><span class="time">'+esc(s.t)+'</span><span class="tag">'+CAT[s.c].n+'</span>'+(s.must?'<span class="must-b">必去</span>':'')+'<span class="mode">'+MODE[s.mode||'walk']+'</span></div>'
+   +'<h3 class="name">'+esc(s.n)+'</h3><p class="desc">'+esc(s.d||'')+'</p>'
+   +(s.note?'<p class="note">'+esc(s.note)+'</p>':'')
+   +(s.h?'<details><summary>看點與簡介</summary><p>'+esc(s.h)+'</p></details>':'')
+   +'<details class="rain"><summary>雨天／備案行程</summary><p>'+esc(rain)+'</p></details>'
+   +nav+'</article></li>';
+}
+function renderDays(){
+  const d=DAYS[curDay];
+  $('#p-days').innerHTML='<div class="sub" role="tablist" aria-label="日期">'+DAYS.map((x,i)=>'<button class="dtab" role="tab" data-day="'+i+'" aria-selected="'+(i===curDay)+'"><b>Day '+x.id+'</b><span>'+x.date+'（'+x.wd+'）</span></button>').join('')+'</div>'
+   +'<div class="dayhead"><h2>Day '+d.id+' · '+esc(d.title)+'</h2><p>'+esc(d.sub)+'</p><div class="dayact"><a class="btn fill" target="_blank" rel="noopener" href="'+MYMAP+'">我的地圖</a></div></div>'
+   +'<ol class="tl">'+d.stops.map(stopCard).join('')+'</ol>';
+  renderMeet();
+}
+
+/* ---------- 地圖 ---------- */
+const K=Math.cos(38.4*Math.PI/180);
+function fit(pts,W,pad,minH,maxH){
+  const la=pts.map(p=>p[0]),ln=pts.map(p=>p[1]);
+  let a0=Math.min(...la),a1=Math.max(...la),n0=Math.min(...ln),n1=Math.max(...ln);
+  const mspan=0.012; if(a1-a0<mspan){const c=(a0+a1)/2;a0=c-mspan/2;a1=c+mspan/2} if((n1-n0)*K<mspan){const c=(n0+n1)/2;n0=c-mspan/2/K;n1=c+mspan/2/K}
+  const dx=(n1-n0)*K,dy=a1-a0;
+  const sx=(W-2*pad)/dx; let H=Math.max(minH,Math.min(maxH,sx*dy+2*pad)); const sy=(H-2*pad)/dy; const sc=Math.min(sx,sy);
+  const ox=(W-dx*sc)/2,oy=(H-dy*sc)/2;
+  return {H,sc,pr:(la_,ln_)=>[ox+(ln_-n0)*K*sc,oy+(a1-la_)*sc]};
+}
+function niceBar(sc,W){const mpp=111000/sc;const c=[0.2,0.5,1,2,5,10,20,50];let best=c[0];for(const k of c){if(k*1000/mpp<=90)best=k}return {km:best,px:best*1000/mpp}}
+function dodge(items,W,H){
+  items.forEach((it,i)=>{it.x=it.px+(i%3-1)*0.5;it.y=it.py+((i*7)%5-2)*0.5});
+  const box=it=>{const l=it.lw,left=it.px>W*0.55;const x0=left?it.x-13-l:it.x-13,x1=left?it.x+13:it.x+13+l;it.left=left;return [x0,it.y-13,x1,it.y+13]};
+  for(let k=0;k<80;k++){let moved=false;
+    for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){
+      const a=items[i],b=items[j],A=box(a),B=box(b);
+      const ox=Math.min(A[2],B[2])-Math.max(A[0],B[0]),oy=Math.min(A[3],B[3])-Math.max(A[1],B[1]);
+      if(ox>0&&oy>0){moved=true;if(oy<=ox){const s=(a.y<=b.y)?1:-1;a.y-=s*(oy/2+1);b.y+=s*(oy/2+1)}else{const s=(a.x<=b.x)?1:-1;a.x-=s*(ox/2+1);b.x+=s*(ox/2+1)}}
+    }
+    items.forEach(it=>{it.x=Math.max(14,Math.min(W-14,it.x));it.y=Math.max(16,Math.min(H-16,it.y))});
+    if(!moved)break}
+  return items;
+}
+const LINE={walk:{c:'var(--muted)',d:'2 5'},rail:{c:'var(--c-move)',d:''},car:{c:'var(--c-spot)',d:'7 4'},bus:{c:'var(--c-stay)',d:'7 4'},air:{c:'var(--muted)',d:'1 6'},boat:{c:'var(--c-free)',d:'3 4'}};
+function labelW(s){let w=0;for(const ch of s)w+=/[⺀-鿿＀-￯]/.test(ch)?11:6.2;return w+4}
+function dayMap(di){
+  const day=DAYS[di],W=360,pad=34;
+  const st=day.stops.filter(s=>s.ll);
+  const f=fit(st.map(s=>s.ll),W,pad+20,300,470),H=f.H;
+  const items=st.map((s,i)=>{const [px,py]=f.pr(s.ll[0],s.ll[1]);return {s,i,px,py,lw:labelW(s.s)}});
+  dodge(items,W,H);
+  let g='';
+  for(let x=0;x<=W;x+=45)g+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+H+'" stroke="var(--grid)"/>';
+  for(let y=0;y<=H;y+=45)g+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'" stroke="var(--grid)"/>';
+  let lines='';
+  for(let i=1;i<items.length;i++){const a=items[i-1],b=items[i],m=LINE[b.s.mode||'walk'];
+    if(Math.hypot(a.px-b.px,a.py-b.py)<2)continue;
+    lines+='<line x1="'+a.px+'" y1="'+a.py+'" x2="'+b.px+'" y2="'+b.py+'" stroke="'+m.c+'" stroke-width="3.5" stroke-linecap="round" '+(m.d?'stroke-dasharray="'+m.d+'"':'')+' opacity=".85"/>'}
+  let pins='',leads='',dots='';
+  items.forEach((it,k)=>{
+    const sel=(k===mapSel),col='var('+CAT[it.s.c].v+')';
+    dots+='<circle cx="'+it.px+'" cy="'+it.py+'" r="3.5" fill="'+col+'" stroke="var(--card)" stroke-width="1.5"/>';
+    if(Math.hypot(it.x-it.px,it.y-it.py)>3)leads+='<line x1="'+it.px+'" y1="'+it.py+'" x2="'+it.x+'" y2="'+it.y+'" stroke="'+col+'" stroke-width="1.5"/>';
+    const tx=it.left?it.x-17:it.x+17,anchor=it.left?'end':'start';
+    pins+='<g class="pin" data-pin="'+k+'" style="cursor:pointer">'
+      +'<circle cx="'+it.x+'" cy="'+it.y+'" r="'+(sel?15:12)+'" fill="'+col+'" stroke="'+(sel?'var(--orange)':'var(--card)')+'" stroke-width="'+(sel?4:2.5)+'"/>'
+      +'<text x="'+it.x+'" y="'+(it.y+4.5)+'" text-anchor="middle" font-size="13" font-weight="900" fill="#fff">'+(k+1)+'</text>'
+      +'<text x="'+tx+'" y="'+(it.y+4)+'" text-anchor="'+anchor+'" font-size="11.5" font-weight="700" fill="var(--ink)" stroke="var(--card)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">'+esc(it.s.s)+'</text>'
+      +'<rect x="'+(it.x-22)+'" y="'+(it.y-20)+'" width="44" height="40" fill="transparent"/></g>';
+  });
+  const nb=niceBar(f.sc,W);
+  const chrome='<g transform="translate(14,'+(H-16)+')"><line x1="0" y1="0" x2="'+nb.px+'" y2="0" stroke="var(--ink)" stroke-width="3"/><text x="0" y="-6" font-size="11" fill="var(--ink)">'+nb.km+' 公里</text></g>'
+    +'<g transform="translate('+(W-26)+',30)"><path d="M0 -14 L7 6 L0 2 L-7 6 Z" fill="var(--ink)"/><text y="22" text-anchor="middle" font-size="11" fill="var(--ink)">北</text></g>';
+  return {H,svg:'<svg class="map" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Day '+day.id+' 路線示意圖"><rect width="'+W+'" height="'+H+'" rx="10" fill="var(--bg)"/>'+g+lines+leads+dots+pins+chrome+'</svg>',st};
+}
+function overviewMap(){
+  const W=360,pad=26;
+  const all=OV.spots.map(s=>s.ll).concat([[38.0,140.3],[39.08,141.5]]);
+  const f=fit(all,W,pad,360,520),H=f.H;
+  const cp=OV.coast.map(p=>f.pr(p[1],p[0]));
+  const sea='M'+cp.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L')+' L'+W+','+cp[cp.length-1][1].toFixed(1)+' L'+W+','+cp[0][1].toFixed(1)+' Z';
+  let g='';for(let x=0;x<=W;x+=45)g+='<line x1="'+x+'" y1="0" x2="'+x+'" y2="'+H+'" stroke="var(--grid)"/>';for(let y=0;y<=H;y+=45)g+='<line x1="0" y1="'+y+'" x2="'+W+'" y2="'+y+'" stroke="var(--grid)"/>';
+  let lines='';
+  OV.lines.forEach(([d,pts,mode])=>{const m=LINE[mode],col=DCOL[d-1];
+    const p=pts.map(q=>f.pr(q[0],q[1]));lines+='<polyline points="'+p.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" '+(m.d?'stroke-dasharray="'+m.d+'"':'')+' opacity=".9"/>'});
+  const items=OV.spots.map(s=>{const [px,py]=f.pr(s.ll[0],s.ll[1]);return {s,px,py,lw:labelW(s.n)+(s.d?26:0)}});
+  dodge(items,W,H);
+  let pins='';
+  items.forEach(it=>{const s=it.s,tx=it.left?it.x-17:it.x+17,anchor=it.left?'end':'start';
+    pins+='<circle cx="'+it.px+'" cy="'+it.py+'" r="3" fill="var(--ink)"/>';
+    if(Math.hypot(it.x-it.px,it.y-it.py)>3)pins+='<line x1="'+it.px+'" y1="'+it.py+'" x2="'+it.x+'" y2="'+it.y+'" stroke="var(--ink)" stroke-width="1.2"/>';
+    const col=s.hub?'var(--ink)':DCOL[(s.d[0])-1];
+    pins+='<circle cx="'+it.x+'" cy="'+it.y+'" r="'+(s.hub?13:11)+'" fill="'+col+'" stroke="var(--card)" stroke-width="2.5"/>'
+      +'<text x="'+it.x+'" y="'+(it.y+4.5)+'" text-anchor="middle" font-size="'+(s.hub?12:11)+'" font-weight="900" fill="#fff">'+(s.hub?'宿':'D'+s.d.join('/'))+'</text>'
+      +'<text x="'+tx+'" y="'+(it.y+4)+'" text-anchor="'+anchor+'" font-size="12" font-weight="700" fill="var(--ink)" stroke="var(--card)" stroke-width="3.5" paint-order="stroke">'+esc(s.n)+'</text>';});
+  const nb=niceBar(f.sc,W);
+  const chrome='<text x="'+(W-12)+'" y="'+(H-14)+'" text-anchor="end" font-size="12" fill="var(--muted)">太平洋</text><text x="26" y="'+(f.pr(38.55,140.3)[1])+'" font-size="12" fill="var(--muted)">山形縣</text><text x="'+(W-90)+'" y="'+(f.pr(38.8,141.0)[1])+'" font-size="12" fill="var(--muted)">岩手縣</text><text x="'+(f.pr(38.05,140.9)[0]-70)+'" y="'+(f.pr(38.03,140.8)[1])+'" font-size="12" fill="var(--muted)">宮城縣</text>'
+   +'<g transform="translate(14,'+(H-16)+')"><line x1="0" y1="0" x2="'+nb.px+'" y2="0" stroke="var(--ink)" stroke-width="3"/><text x="0" y="-6" font-size="11" fill="var(--ink)">'+nb.km+' 公里</text></g>'
+   +'<g transform="translate(24,28)"><path d="M0 -14 L7 6 L0 2 L-7 6 Z" fill="var(--ink)"/><text y="22" text-anchor="middle" font-size="11" fill="var(--ink)">北</text></g>';
+  return '<svg class="map" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="全程總覽示意圖"><rect width="'+W+'" height="'+H+'" rx="10" fill="var(--bg)"/>'+g+'<path d="'+sea+'" fill="var(--water)"/>'+lines+pins+chrome+'</svg>';
+}
+function legend(){return '<div class="legend"><span><i style="border-color:var(--c-move)"></i>電車</span><span><i style="border-color:var(--c-spot);border-top-style:dashed"></i>包車／計程車</span><span><i style="border-color:var(--c-stay);border-top-style:dashed"></i>巴士</span><span><i style="border-color:var(--muted);border-top-style:dotted"></i>步行</span></div>'}
+function renderMap(){
+  const tabs='<div class="sub" role="tablist" aria-label="地圖範圍"><button class="dtab" role="tab" data-mday="-1" aria-selected="'+(mapDay===-1)+'"><b>總覽</b><span>全程</span></button>'+DAYS.map((x,i)=>'<button class="dtab" role="tab" data-mday="'+i+'" aria-selected="'+(i===mapDay)+'"><b>Day '+x.id+'</b><span>'+x.date+'</span></button>').join('')+'</div>';
+  let html='<div class="box"><h3>Google 我的地圖</h3><p class="sec" style="margin:0 0 10px">領隊整理的真實地圖，可縮放、看街景、直接導航。以下是示意圖，方便快速看每天走向。</p><a class="btn fill" style="width:100%" target="_blank" rel="noopener" href="'+MYMAP+'">開啟 Google 我的地圖</a></div>'+tabs;
+  if(mapDay===-1){
+    html+='<p class="sec">全程示意圖：以仙台為中心，每天往哪個方向、走多遠。顏色代表第幾天。</p><div class="mapbox">'+overviewMap()+'<div class="legend">'+DAYS.map((d,i)=>'<span><i style="border-color:'+DCOL[i]+'"></i>D'+d.id+'</span>').join('')+'</div></div><div class="ovlist">'
+     +OV.info.map(([d,n,t])=>'<div class="ov" style="--dc:'+DCOL[d-1]+'"><div><b>Day '+d+' · '+esc(n)+'</b><span>'+esc(t)+'</span></div><button class="btn sm" data-mday="'+(d-1)+'">看地圖</button></div>').join('')+'</div>';
+  }else{
+    const d=DAYS[mapDay],m=dayMap(mapDay);
+    if(mapSel>=m.st.length)mapSel=-1;
+    html+='<div class="dayhead"><h2>Day '+d.id+' · '+esc(d.title)+'</h2><div class="dayact"><button class="btn" data-goday="'+mapDay+'">看行程</button></div></div>';
+    html+='<div class="mapbox">'+m.svg+legend()+'</div>';
+    if(mapSel>=0){const s=m.st[mapSel];html+='<div class="info"><div class="n">'+(mapSel+1)+'. '+esc(s.n)+'</div><div class="s">'+esc(s.t)+' · '+CAT[s.c].n+' · '+MODE[s.mode||'walk']+'</div><div class="s">'+esc(s.d||'')+'</div><div class="acts"><a class="btn fill sm" target="_blank" rel="noopener" href="'+mapUrl(s.q)+'">導航到這裡</a></div></div>'}
+    else html+='<p class="sec">點地圖上的數字或下方清單，查看詳細並導航。</p>';
+    html+='<ul class="slist">'+m.st.map((s,k)=>'<li><button class="sbtn" style="--dc:var('+CAT[s.c].v+')" data-sel="'+k+'" aria-pressed="'+(k===mapSel)+'"><span class="num">'+(k+1)+'</span><span><span class="t">'+esc(s.t)+' · '+MODE[s.mode||'walk']+'</span><span class="nm">'+esc(s.n)+'</span></span></button></li>').join('')+'</ul>';
+  }
+  const scrollY=window.scrollY;
+  $('#p-map').innerHTML=html;
+  window.scrollTo(0,scrollY);
+}
+
+/* ---------- 行前清單 ---------- */
+let checked=store.get('sendai-check-v1')||{};
+function renderList(){
+  let total=0,done=0;
+  const body=CHECK.map((g,gi)=>'<div class="cl"><h3>'+esc(g.g)+'</h3><ul>'+g.i.map((it,ii)=>{const id=gi+'-'+ii;total++;const on=!!checked[id];if(on)done++;return '<li><label><input type="checkbox" id="c'+id+'" data-ck="'+id+'"'+(on?' checked':'')+'><span>'+esc(it[0])+(it[1]?'<small>'+esc(it[1])+'</small>':'')+'</span></label></li>'}).join('')+'</ul></div>').join('');
+  const pct=total?Math.round(done/total*100):0;
+  $('#p-list').innerHTML='<div class="prog"><div class="row"><span>完成進度</span><span id="pct">'+done+' / '+total+'（'+pct+'%）</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><div id="barfill" style="width:'+pct+'%"></div></div></div>'+body;
+}
+function updProg(){
+  let total=0,done=0;CHECK.forEach((g,gi)=>g.i.forEach((_,ii)=>{total++;if(checked[gi+'-'+ii])done++}));
+  const pct=Math.round(done/total*100);$('#pct').textContent=done+' / '+total+'（'+pct+'%）';$('#barfill').style.width=pct+'%';$('#barfill').parentNode.setAttribute('aria-valuenow',pct);
+}
+
+/* ---------- 記帳與提醒 ---------- */
+function renderFee(){
+  $('#p-fee').innerHTML=
+  '<div class="box"><h3>團費包含項目</h3><div class="todo">待領隊提供。收到後會補在這裡：機票、住宿、包車（12/11 藏王銀山、12/14 一之關）、保險、領隊服務等。</div></div>'
+ +'<div class="box"><h3>團費不含／自費建議</h3><div class="todo">完整清單待領隊提供。以下是行程檔中已出現的費用，先供參考（金額為行程檔標示，實際以現場為準）。</div>'
+ +'<table class="tbl" style="margin-top:8px"><tbody>'
+ +'<tr><td>12/9 錦町公園聖誕市集（12/9 免費）</td><td>免費</td></tr>'
+ +'<tr><td>12/11–12/13 聖誕市集協力金</td><td>1,600 日圓</td></tr>'
+ +'<tr><td>12/14 一之關高速巴士（單程）</td><td>1,700 日圓</td></tr>'
+ +'<tr><td>12/14 一之關新幹線自由席（單程，選擇性）</td><td>3,660 日圓</td></tr>'
+ +'<tr><td>12/13 仙台城跡計程車（5 人分攤，單趟預估）</td><td>約 1,500–2,000 日圓</td></tr>'
+ +'<tr><td>各餐自由用餐、伴手禮、冰爪與雪靴補買</td><td>依個人</td></tr>'
+ +'</tbody></table></div>'
+ +'<div class="box"><h3>當地緊急聯絡電話</h3><div class="emg">'
+ +'<div class="r"><div class="qtxt">警察<small>日本境內</small></div><a class="btn sm call" href="tel:110">110</a></div>'
+ +'<div class="r"><div class="qtxt">火警、救護車<small>日本境內</small></div><a class="btn sm call" href="tel:119">119</a></div>'
+ +'<div class="r"><div class="qtxt">日本政府觀光局 訪日旅客熱線<small>24 小時，含中文（號碼請出發前再確認）</small></div><a class="btn sm call" href="tel:+81503816-2787">050-3816-2787</a></div>'
+ +'<div class="r"><div class="qtxt">外交部緊急聯絡中心<small>24 小時；自日本撥打需付費</small></div><a class="btn sm call" href="tel:+886800085095">+886-800-085-095</a></div>'
+ +'<div class="r"><div class="qtxt">外交部旅外國人急難救助免付費專線<small>日本境內撥 010-800-0885-0885，或先撥 001 再撥</small></div><button class="btn sm" data-copy="010-800-0885-0885">複製</button></div>'
+ +'<div class="r"><div class="qtxt">三井花園飯店仙台<small>+81-22-214-1131</small></div><a class="btn sm call" href="tel:+81222141131">撥打</a></div>'
+ +'</div></div>'
+ +'<div class="box"><h3>旅遊注意事項</h3><ul>'
+ +'<li>冬天約 16:15 天黑，銀山溫泉 4 點前要到，仙台城跡先上山再逛街。</li>'
+ +'<li>山寺 1,015 階石階、銀山溫泉街路面結冰，鞋底冰爪一定要裝。</li>'
+ +'<li>仙石線、仙山線班次不密，回仙台的末班車先查好，晚餐別拖太晚。</li>'
+ +'<li>山寺、溫泉街、松島海邊小店常只收現金，多帶日幣。</li>'
+ +'<li>12/11 與 12/14 包車，前一天向司機確認集合地點、電話與時間。</li>'
+ +'<li>藏王纜車、松島遊覽船、猊鼻溪暖桌船遇強風或水位問題可能停航，請看備案。</li>'
+ +'<li>星光眨眼約 1 分鐘，18:25 前先找好位置；20:00 場次以現場公告為準。</li>'
+ +'<li>喜久福需冷藏、保存期限短，最後一天再買；液體類伴手禮放託運行李。</li>'
+ +'<li>行動電源只能隨身帶上機，不可託運。</li>'
+ +'</ul></div>';
+}
+
+/* ---------- 互動 ---------- */
+function showTab(name){
+  ['days','map','list','fee'].forEach(t=>{const on=t===name;$('#p-'+t).hidden=!on;$('#tab-'+t).setAttribute('aria-selected',on)});
+  if(name==='map')renderMap();
+  window.scrollTo({top:0});
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab],[data-day],[data-mday],[data-sel],[data-pin],[data-copy],[data-mview],[data-gomap],[data-goday]');
+  if(!t)return;
+  if(t.dataset.tab)return showTab(t.dataset.tab);
+  if(t.dataset.day!==undefined){curDay=+t.dataset.day;renderDays();const b=document.querySelector('#p-days .dtab[aria-selected="true"]');if(b)b.scrollIntoView({inline:'center',block:'nearest'});return}
+  if(t.dataset.mday!==undefined){mapDay=+t.dataset.mday;mapSel=-1;renderMap();const b=document.querySelector('#p-map .dtab[aria-selected="true"]');if(b)b.scrollIntoView({inline:'center',block:'nearest'});return}
+  if(t.dataset.mview){mapView=t.dataset.mview;return renderMap()}
+  if(t.dataset.sel!==undefined){return selStop(+t.dataset.sel)}
+  if(t.dataset.pin!==undefined){mapSel=+t.dataset.pin;return renderMap()}
+  if(t.dataset.copy)return copyText(t.dataset.copy);
+  if(t.dataset.gomap!==undefined){mapDay=+t.dataset.gomap;mapSel=-1;return showTab('map')}
+  if(t.dataset.goday!==undefined){curDay=+t.dataset.goday;renderDays();return showTab('days')}
+});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-ck]');if(!c)return;checked[c.dataset.ck]=c.checked;store.set('sendai-check-v1',checked);updProg()});
+function setTopH(){const h=$('#top').offsetHeight;document.documentElement.style.setProperty('--topH',h+'px')}
+window.addEventListener('resize',setTopH);
+
+/* ===== 獨立版：Leaflet 真地圖 ===== */
+const GEMBED='https://www.google.com/maps/d/embed?mid=1WDEjCBvgqpx5uqAGuAi5XOzeIuj-zHQ';
+let mapView='leaflet', LM=null, LMK=[], LST=[];
+const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim()||'#2F66A8';
+const dash={walk:'2 7',rail:null,car:'8 6',bus:'8 6',air:'2 8',boat:'4 5'};
+function selStop(k){
+  mapSel=(mapSel===k)?-1:k;
+  const box=document.getElementById('info');
+  if(box){if(mapSel>=0){const s=LST[mapSel];box.innerHTML='<div class="info"><div class="n">'+(mapSel+1)+'. '+esc(s.n)+'</div><div class="s">'+esc(s.t)+' · '+CAT[s.c].n+' · '+MODE[s.mode||'walk']+'</div><div class="s">'+esc(s.d||'')+'</div><div class="acts"><a class="btn fill sm" target="_blank" rel="noopener" href="'+mapUrl(s.q)+'">導航到這裡</a></div></div>'}else box.innerHTML=''}
+  document.querySelectorAll('.sbtn').forEach(b=>b.setAttribute('aria-pressed',(+b.dataset.sel===mapSel)));
+  LMK.forEach((m,i)=>{const e=m.getElement();if(e){const d=e.querySelector('.mk');if(d)d.classList.toggle('sel',i===mapSel)}});
+  if(mapSel>=0&&LM&&LMK[mapSel]){LM.setView(LMK[mapSel].getLatLng(),Math.max(LM.getZoom(),14));LMK[mapSel].openPopup()}
+}
+function initLeaflet(){
+  if(LM){LM.remove();LM=null}LMK=[];
+  const el=document.getElementById('lmap');if(!el||typeof L==='undefined'){if(el)el.innerHTML='<p style="padding:16px">地圖需要網路才能載入。</p>';return}
+  LM=L.map(el,{zoomControl:true,tap:true});
+  let base=L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(LM);
+  let errs=0,swapped=false;
+  base.on('tileerror',()=>{errs++;if(errs>=4&&!swapped&&LM){swapped=true;LM.removeLayer(base);base=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,attribution:'Tiles © Esri'}).addTo(LM)}});
+  const pts=[];
+  if(mapDay===-1){
+    OV.lines.forEach(([d,p,m])=>{L.polyline(p,{color:DCOL[d-1],weight:4,opacity:.9,dashArray:dash[m]}).addTo(LM);p.forEach(q=>pts.push(q))});
+    OV.spots.forEach(sp=>{const col=sp.hub?'#16283F':DCOL[sp.d[0]-1];
+      L.marker(sp.ll,{icon:L.divIcon({className:'',iconSize:[34,34],iconAnchor:[17,17],html:'<div class="mk" style="background:'+col+';width:34px;height:34px;font-size:12px">'+(sp.hub?'宿':'D'+sp.d.join('/'))+'</div>'})}).bindPopup('<b>'+esc(sp.n)+'</b>').addTo(LM);pts.push(sp.ll)});
+  }else{
+    LST=DAYS[mapDay].stops.filter(s=>s.ll);
+    for(let i=1;i<LST.length;i++){const m=LST[i].mode||'walk';L.polyline([LST[i-1].ll,LST[i].ll],{color:cv(m==='rail'?'--c-move':m==='walk'?'--muted':m==='boat'?'--c-free':m==='bus'?'--c-stay':'--c-spot'),weight:4,opacity:.85,dashArray:dash[m]}).addTo(LM)}
+    LST.forEach((s,i)=>{pts.push(s.ll);
+      const mk=L.marker(s.ll,{icon:L.divIcon({className:'',iconSize:[30,30],iconAnchor:[15,15],html:'<div class="mk" style="background:'+cv(CAT[s.c].v)+'">'+(i+1)+'</div>'})});
+      mk.bindPopup('<b>'+(i+1)+'. '+esc(s.n)+'</b><br>'+esc(s.t)+'<br><a target="_blank" rel="noopener" href="'+mapUrl(s.q)+'">Google Maps 導航</a>');
+      mk.on('click',()=>{if(mapSel!==i)selStop(i)});mk.addTo(LM);LMK.push(mk)});
+  }
+  if(pts.length)LM.fitBounds(pts,{padding:[30,30],maxZoom:16});
+  setTimeout(()=>LM&&LM.invalidateSize(),150);
+}
+function renderMap(){
+  const tabs='<div class="sub" role="tablist" aria-label="地圖範圍"><button class="dtab" role="tab" data-mday="-1" aria-selected="'+(mapDay===-1)+'"><b>總覽</b><span>全程</span></button>'+DAYS.map((x,i)=>'<button class="dtab" role="tab" data-mday="'+i+'" aria-selected="'+(i===mapDay)+'"><b>Day '+x.id+'</b><span>'+x.date+'</span></button>').join('')+'</div>';
+  mapView='gm';
+  let html='';
+  if(mapView==='gm'){
+    html+='<iframe class="gframe" src="'+GEMBED+'" title="Google 我的地圖" loading="lazy" allowfullscreen></iframe><a class="btn fill" style="width:100%" target="_blank" rel="noopener" href="'+MYMAP+'">在 Google 地圖 App 開啟</a><p class="sec" style="margin-top:10px">若上方空白，代表這張地圖未設為「知道連結的人可檢視」，請到 Google 我的地圖調整分享設定。</p>';
+  }else{
+    html+=tabs;
+    if(mapDay===-1){
+      html+='<p class="sec">全程總覽：以仙台為中心，顏色代表第幾天。可縮放、拖曳。</p><div id="lmap" class="lmap"></div><div class="ovlist">'+OV.info.map(([d,n,t])=>'<div class="ov" style="--dc:'+DCOL[d-1]+'"><div><b>Day '+d+' · '+esc(n)+'</b><span>'+esc(t)+'</span></div><button class="btn sm" data-mday="'+(d-1)+'">看地圖</button></div>').join('')+'</div>';
+    }else{
+      const d=DAYS[mapDay];LST=d.stops.filter(s=>s.ll);mapSel=-1;
+      html+='<div class="dayhead"><h2>Day '+d.id+' · '+esc(d.title)+'</h2><div class="dayact"><button class="btn" data-goday="'+mapDay+'">看行程</button></div></div><div id="lmap" class="lmap"></div><div id="info"></div>'
+       +'<ul class="slist">'+LST.map((s,k)=>'<li><button class="sbtn" style="--dc:var('+CAT[s.c].v+')" data-sel="'+k+'" aria-pressed="false"><span class="num">'+(k+1)+'</span><span><span class="t">'+esc(s.t)+' · '+MODE[s.mode||'walk']+'</span><span class="nm">'+esc(s.n)+'</span></span></button></li>').join('')+'</ul>';
+    }
+  }
+  const y=window.scrollY;$('#p-map').innerHTML=html;window.scrollTo(0,y);
+  if(mapView==='leaflet')initLeaflet();
+}
+
+mapDay=curDay;
+renderDays();renderList();renderFee();setTopH();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setTopH);
+</script>
+</body>
+</html>
