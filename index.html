@@ -499,7 +499,12 @@ function updProg(){
 /* ---------- 記帳與提醒 ---------- */
 function renderFee(){
   $('#p-fee').innerHTML=
-  '<div class="box"><h3>團費包含項目</h3><div class="todo">待領隊提供。收到後會補在這裡：機票、住宿、包車（12/11 藏王銀山、12/14 一之關）、保險、領隊服務等。</div></div>'
+  '<div class="box"><h3>團費包含項目</h3><table class="tbl"><tbody>'
+ +'<tr><td>來回機票<br><small style="color:var(--muted)">長榮 BR118／BR117</small></td><td>NT$ 17,439／人<br><small style="color:var(--c-free)">已結清</small></td></tr>'
+ +'<tr><td>飯店 6 晚<br><small style="color:var(--muted)">三井花園飯店仙台</small></td><td>NT$ 8,445／人<br><small style="color:var(--c-free)">已結清</small></td></tr>'
+ +'<tr><td>藏王包車<br><small style="color:var(--muted)">12/11 藏王與銀山溫泉</small></td><td>NT$ 4,165／人<br><small style="color:var(--c-free)">已結清</small></td></tr>'
+ +'<tr><td><b>合計</b></td><td>NT$ 30,049／人</td></tr>'
+ +'</tbody></table></div>'
  +'<div class="box"><h3>團費不含／自費建議</h3><div class="todo">完整清單待領隊提供。以下是行程檔中已出現的費用，先供參考（金額為行程檔標示，實際以現場為準）。</div>'
  +'<table class="tbl" style="margin-top:8px"><tbody>'
  +'<tr><td>12/9 錦町公園聖誕市集（12/9 免費）</td><td>免費</td></tr>'
